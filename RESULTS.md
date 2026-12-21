@@ -94,6 +94,12 @@ What it misses (strict xfails, each confirmed to fail because the harmful call w
 
 Other limits: only text and `structuredContent` of results are remembered (images and embedded resources are not); descriptions are taint sources but input-schema text is not; a Toria restart forgets the window; and a legitimate flow between two servers (e.g. copying a note into an email) is blocked until the pair is added to `allowed_flows`.
 
+## The nine MVP attacks (`tests/test_mvp_attacks.py`)
+
+Run date: 21 December 2026. Each of the nine top-ranked attacks (`docs/attack-ranking.md`) is played by a scripted, fully obedient agent, once with Toria only logging and once with it blocking; harm is read from the fake servers' own logs. All 23 cases do their damage unprotected. Protected, Toria stops 15 (12 of 20 on the default policy, 3 more with one extra policy line) and misses 8. Only S1 (poisoned description) and S2 (rug pull) are stopped in every variant.
+
+The misses fall into four groups: an attack that stays inside one server (the GitHub and Supabase pattern), secrets that are short, encoded or paraphrased, sensitive tools whose names match no pattern, and things that never pass through a gateway (a server's own code, images the chat client fetches). The full table, and what each group needs, is in `docs/mvp-attack-tests.md`.
+
 ## Default action: block
 
 `proxy.py` now blocks by default (it used to warn). An explicit `--action warn` or `--action log` beats the policy file's `default_action`, for an observe-only first week; the file's `[tools]` rules still win for the tools they match, so `policy.example.toml` keeps sensitive tools blocked even then.

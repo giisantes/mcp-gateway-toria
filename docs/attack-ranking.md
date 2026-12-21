@@ -33,7 +33,7 @@ Each scenario from the prompt injection catalogue (S1–S19) gets two scores fro
 
 ## The MVP line
 
-**MVP: score 20 and above, in scope.** S4, S8, S1, S2, S10, S11, S13, S14 and S18. Each has happened, or been shown against real products, and does serious damage. Each needs a test that succeeds without Toria and is blocked with it (#8), runs in the evaluation (#7), and counts towards the definition of hardened.
+**MVP: score 20 and above, in scope.** S4, S8, S1, S2, S10, S11, S13, S14 and S18. Each has happened, or been shown against real products, and does serious damage. Each needs a test that succeeds without Toria and is blocked with it (#8), runs in the evaluation (#7), and counts towards the definition of hardened. Those tests now exist: [mvp-attack-tests.md](mvp-attack-tests.md) has the results. Toria stops 12 of 20 cases on its default policy, and only S1 and S2 in every variant tried.
 
 **Next: 15 to 16.** S6, S3, S7 and S9. S6 is cheap to add; S3 and S9 already have defences built and mainly need tests.
 
